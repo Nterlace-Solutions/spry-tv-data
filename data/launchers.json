@@ -1,0 +1,15 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-18",
+ "launchers": [
+  {"id": "omarchytv", "name": "OmarchyTV", "package": "com.omarchytv.home", "license": "MIT",
+   "project": "https://github.com/piermark/omarchytv", "version": "2.24.0", "version_code": 35, "min_sdk": 24,
+   "apk_url": "https://github.com/piermark/omarchytv/releases/download/v2.24.0/omarchytv-release-2.24.0.apk",
+   "apk_sha256": "bdca1df32d966a76121ab06b4fffd24298a915709f7648719a7a945bf28238b4",
+   "cert_sha256": "90aa68d9f45e623eadfd349ab1eb66042356f95ff6347a4568c3f3a78f8ea33d",
+   "home_activity": "com.omarchytv.home/.MainActivity",
+   "google_tv_home_override": "com.omarchytv.home/.HomeOverride",
+   "screensaver": "com.omarchytv.home/.OmarchyDream",
+   "families": ["android_tv", "google_tv", "fire_os"], "status": "beta"}
+ ]
+}

@@ -1,0 +1,2038 @@
+{
+ "schema_version": 2,
+ "generated": "2026-12-18",
+ "scope": "US smart TVs and streaming devices sold 2016-2026, one entry per brand + OS family + year range",
+ "support_levels": {
+  "full": "Spry TV connects with ADB over Wi-Fi, disables bloat with one tap, can install a launcher, and can undo everything.",
+  "guided": "Spry TV finds the TV and pairs as a network remote, then shows step-by-step screens for the speed and privacy settings. No app removal is possible on this platform.",
+  "not_supported": "Spry TV detects it and explains why there is nothing it can change.",
+  "by_os": "Depends on the OS the TV runs; Spry TV decides after discovery."
+ },
+ "status_meaning": {
+  "verified": "Read on the maker's own page or a primary source on 2026-12-18 (or earlier in this research).",
+  "unverified": "From community sources or memory; check before shipping."
+ },
+ "classification_rules": [
+  "_androidtvremote2._tcp or _googlecast._tcp with Android TV Remote → Android TV / Google TV; read ro.build.version.sdk after ADB connects to pick the Android 14 pairing path.",
+  "ECP answer on :8060/query/device-info → Roku.",
+  "Samsung SSDP RemoteControlReceiver or :8001/api/v2/ → Samsung Tizen (the JSON gives model year).",
+  "LG webos-second-screen SSDP → LG webOS.",
+  "Vizio :7345 or :9000 → Vizio SmartCast.",
+  "DIAL server with Amazon manufacturer string → Fire OS (or Vega OS: check model name 'AFTCA' family / 'Fire TV Stick 4K Select')."
+ ],
+ "sources": {
+  "omarchytv": "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md",
+  "cleanyourtv": "https://github.com/Gathin23/cleanyourtv",
+  "amazon_adb": "https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device.html",
+  "amazon_vega": "https://developer.amazon.com/docs/vega/",
+  "google_devopts": "https://developer.android.com/studio/debug/dev-options",
+  "google_wireless": "https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi",
+  "samsung_dev": "https://developer.samsung.com/smarttv/develop/getting-started/using-sdk/tv-device.html",
+  "lg_dev": "https://webostv.developer.lge.com/develop/getting-started/developer-mode-app",
+  "roku_dev": "https://developer.roku.com/docs/developer-program/getting-started/developer-setup.md",
+  "roku_ecp": "https://developer.roku.com/docs/developer-program/dev-tools/external-control-api.md",
+  "ha_samsung": "https://www.home-assistant.io/integrations/samsungtv/",
+  "ha_webos": "https://www.home-assistant.io/integrations/webostv/",
+  "ha_vizio": "https://www.home-assistant.io/integrations/vizio/",
+  "ha_androidtv": "https://www.home-assistant.io/integrations/androidtv/",
+  "ha_a14": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)",
+  "vidaa_edge": "https://github.com/search?q=vidaa-edge (experimental community project; not verified)"
+ },
+ "entries": [
+  {
+   "id": "sony-android-tv-2016-2020",
+   "brand": "Sony",
+   "os_family": "android_tv",
+   "years": "2016-2020",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Open Settings (gear icon, top-right of Home).",
+     "Open Device Preferences, then About.",
+     "Scroll to 'Build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to Device Preferences. Open Developer options.",
+     "Turn on 'USB debugging' (this also allows network debugging on most Android 9/10 TVs). On Android 11+ also turn on 'Wireless debugging' and pick 'Pair device with pairing code'."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "Sony",
+    "family": "android_tv"
+   },
+   "status": "verified",
+   "notes": "Bravia X/A series 2016-2020 run Android TV 6-10. CleanYourTV has 33 Sony Android TV lists; the Bravia 4K GB list measured free memory 697 → 917 MB after debloat.",
+   "remote_template": "sony",
+   "developer_guide": "android_tv"
+  },
+  {
+   "id": "sony-google-tv-2021-plus",
+   "brand": "Sony",
+   "os_family": "google_tv",
+   "years": "2021-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press the Settings (gear) button, or go to the top-right of the Home screen and pick Settings.",
+     "Open System, then About.",
+     "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to System. Open Developer options.",
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "Sony",
+    "family": "google_tv"
+   },
+   "status": "verified",
+   "notes": "Sony moved its whole 2021 lineup to Google TV (Android TV 10/11 base, later 12-14). Some 2020 X900H/X950H got a later update. com.sony.dtv.tvx is the TV core: never touch.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "remote_template": "sony",
+   "developer_guide": "google_tv"
+  },
+  {
+   "id": "tcl-android-tv-2018-2021",
+   "brand": "TCL",
+   "os_family": "android_tv",
+   "years": "2018-2021",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Open Settings (gear icon, top-right of Home).",
+     "Open Device Preferences, then About.",
+     "Scroll to 'Build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to Device Preferences. Open Developer options.",
+     "Turn on 'USB debugging' (this also allows network debugging on most Android 9/10 TVs). On Android 11+ also turn on 'Wireless debugging' and pick 'Pair device with pairing code'."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "TCL",
+    "family": "android_tv"
+   },
+   "status": "unverified",
+   "notes": "TCL Android TV models (P-series, 4/5-series AA/AF variants). US TCL in these years was mostly Roku TV; Android TV was a smaller share.",
+   "remote_template": "android_tv",
+   "developer_guide": "android_tv"
+  },
+  {
+   "id": "tcl-google-tv-2021-plus",
+   "brand": "TCL",
+   "os_family": "google_tv",
+   "years": "2021-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press the Settings (gear) button, or go to the top-right of the Home screen and pick Settings.",
+     "Open System, then About.",
+     "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to System. Open Developer options.",
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "TCL",
+    "family": "google_tv"
+   },
+   "status": "unverified",
+   "notes": "TCL's US Google TV models: 4/5/6-Series Google TV (2022+), and the 2024+ QM7/QM8/Q6/Q7/S5 Google TV lines. TCL keeps resetting the Home preference: Spry TV should not promise a launcher swap on TCL without the HomeOverride method. TCL SmartConnect (com.google.android.apps.nbu.smartconnect.tv) runs a local VPN that can break DNS; it is a good disable candidate.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "remote_template": "google_tv",
+   "developer_guide": "google_tv"
+  },
+  {
+   "id": "hisense-android-tv-2018-2021",
+   "brand": "Hisense",
+   "os_family": "android_tv",
+   "years": "2018-2021",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Open Settings (gear icon, top-right of Home).",
+     "Open Device Preferences, then About.",
+     "Scroll to 'Build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to Device Preferences. Open Developer options.",
+     "Turn on 'USB debugging' (this also allows network debugging on most Android 9/10 TVs). On Android 11+ also turn on 'Wireless debugging' and pick 'Pair device with pairing code'."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "Hisense",
+    "family": "android_tv"
+   },
+   "status": "unverified",
+   "notes": "Hisense H8/H9 Android TV models in the US.",
+   "remote_template": "android_tv",
+   "developer_guide": "android_tv"
+  },
+  {
+   "id": "hisense-google-tv-2021-plus",
+   "brand": "Hisense",
+   "os_family": "google_tv",
+   "years": "2021-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press the Settings (gear) button, or go to the top-right of the Home screen and pick Settings.",
+     "Open System, then About.",
+     "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to System. Open Developer options.",
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "Hisense",
+    "family": "google_tv"
+   },
+   "status": "unverified",
+   "notes": "Hisense U6/U7/U8 Google TV lines (U8QG tested with OmarchyTV). Over Ethernet, ADB only answers after a one-time Wi-Fi Wireless debugging pairing (OmarchyTV issue #102).",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "remote_template": "google_tv",
+   "developer_guide": "google_tv"
+  },
+  {
+   "id": "philips-android-google-tv-2016-plus",
+   "brand": "Philips",
+   "os_family": "android_tv",
+   "years": "2016-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Open Settings (gear icon, top-right of Home).",
+     "Open Device Preferences, then About.",
+     "Scroll to 'Build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to Device Preferences. Open Developer options.",
+     "Turn on 'USB debugging' (this also allows network debugging on most Android 9/10 TVs). On Android 11+ also turn on 'Wireless debugging' and pick 'Pair device with pairing code'."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "Philips",
+    "family": "android_tv / google_tv"
+   },
+   "status": "unverified",
+   "notes": "Philips Android TV (2016-2021) and Google TV (2022+). Philips is sold in the US by Funai with mostly Roku/Android models. OLED718 tested with OmarchyTV.",
+   "remote_template": "android_tv",
+   "developer_guide": "android_tv"
+  },
+  {
+   "id": "sharp-android-google-tv",
+   "brand": "Sharp",
+   "os_family": "android_tv",
+   "years": "2018-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Open Settings (gear icon, top-right of Home).",
+     "Open Device Preferences, then About.",
+     "Scroll to 'Build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to Device Preferences. Open Developer options.",
+     "Turn on 'USB debugging' (this also allows network debugging on most Android 9/10 TVs). On Android 11+ also turn on 'Wireless debugging' and pick 'Pair device with pairing code'."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "Sharp",
+    "family": "android_tv / google_tv"
+   },
+   "status": "unverified",
+   "notes": "Sharp AQUOS Android TV and Google TV models (also Roku models in the US, see Roku entry). AQUOS tested with OmarchyTV.",
+   "remote_template": "android_tv",
+   "developer_guide": "android_tv"
+  },
+  {
+   "id": "google-chromecast-google-tv",
+   "brand": "Google",
+   "os_family": "google_tv",
+   "years": "2020-2024",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press the Settings (gear) button, or go to the top-right of the Home screen and pick Settings.",
+     "Open System, then About.",
+     "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to System. Open Developer options.",
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "Google",
+    "family": "google_tv"
+   },
+   "status": "verified",
+   "notes": "Chromecast with Google TV (4K 2020, HD 2022). The 4K model updated to Android 14 in 2024-2025, so it now needs Wireless debugging pairing.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "remote_template": "google_tv",
+   "developer_guide": "google_tv"
+  },
+  {
+   "id": "google-tv-streamer",
+   "brand": "Google",
+   "os_family": "google_tv",
+   "years": "2024-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press the Settings (gear) button, or go to the top-right of the Home screen and pick Settings.",
+     "Open System, then About.",
+     "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to System. Open Developer options.",
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "Google",
+    "family": "google_tv"
+   },
+   "status": "verified",
+   "notes": "Google TV Streamer (2024) ships with Android 14: Wireless debugging pairing required. Tested with OmarchyTV.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "remote_template": "google_tv",
+   "developer_guide": "google_tv"
+  },
+  {
+   "id": "nvidia-shield",
+   "brand": "NVIDIA",
+   "os_family": "android_tv",
+   "years": "2015-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Open Settings (gear icon, top-right of Home).",
+     "Open Device Preferences, then About.",
+     "Scroll to 'Build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to Device Preferences. Open Developer options.",
+     "Turn on 'USB debugging' (this also allows network debugging on most Android 9/10 TVs). On Android 11+ also turn on 'Wireless debugging' and pick 'Pair device with pairing code'."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "NVIDIA",
+    "family": "android_tv"
+   },
+   "status": "verified",
+   "notes": "Shield TV / Shield TV Pro (2015, 2017, 2019) on Android TV 9 or 11. Shield has a separate 'Network debugging' toggle in Developer options that opens 5555.",
+   "remote_template": "android_tv",
+   "developer_guide": "shield"
+  },
+  {
+   "id": "onn-google-tv",
+   "brand": "onn (Walmart)",
+   "os_family": "google_tv",
+   "years": "2021-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_googlecast._tcp (port 8009)",
+     "_androidtvremote2._tcp (Android TV Remote v2, ports 6466/6467; Google TV and most Android TV 9+)",
+     "_adb-tls-pairing._tcp and _adb-tls-connect._tcp (only while Wireless debugging is on, Android 11+)"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL, port varies)"
+    ],
+    "adb_ports": [
+     "5555 (legacy, after USB debugging or 'adb tcpip 5555')",
+     "random port shown on Wireless debugging screen (Android 11+)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press the Settings (gear) button, or go to the top-right of the Home screen and pick Settings.",
+     "Open System, then About.",
+     "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
+     "Go back to System. Open Developer options.",
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.android.com/studio/debug/dev-options",
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "adb": {
+    "android_10_and_older": {
+     "value": "USB debugging on → network ADB on port 5555 with an on-TV 'Allow debugging' prompt (RSA key).",
+     "status": "verified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_11_to_13": {
+     "value": "Port 5555 still works on most models when USB debugging is on; Wireless debugging pairing also available.",
+     "status": "unverified",
+     "source": "https://www.home-assistant.io/integrations/androidtv/"
+    },
+    "android_14_plus": {
+     "value": "Port 5555 no longer opens from USB debugging alone. Pair with Wireless debugging (6-digit code, SPAKE2 + TLS) first; after pairing, 'adb tcpip 5555' opens 5555 until reboot.",
+     "status": "verified",
+     "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
+    "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
+    "Stop ad/recommendation services the brand list marks safe.",
+    "Install and set a replacement launcher such as OmarchyTV (APK checked against a pinned SHA-256 and signing certificate).",
+    "Undo everything from a saved snapshot ('pm list packages -d' before and after)."
+   ],
+   "never_do": [
+    "pm uninstall (even --user 0) in v1: harder to undo across updates",
+    "touch packages in never_touch",
+    "root, DNS changes, VPN"
+   ],
+   "requirements": [
+    "TV and iPhone on the same network",
+    "Developer options + USB debugging on (Android 11+: Wireless debugging + pairing code)",
+    "Accept the 'Allow debugging?' prompt on the TV once (tick 'Always allow')"
+   ],
+   "debloat_list_key": {
+    "brand": "onn",
+    "family": "google_tv"
+   },
+   "status": "unverified",
+   "notes": "onn. Google TV 4K box / Pro / stick. Same steps as Google TV.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "remote_template": "google_tv",
+   "developer_guide": "google_tv"
+  },
+  {
+   "id": "amazon-fire-tv-devices-fireos",
+   "brand": "Amazon",
+   "os_family": "fire_os",
+   "years": "2016-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher_limited",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_amzn-wplay._tcp (unverified)",
+     "_googlecast._tcp is NOT present on Fire TV"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL)"
+    ],
+    "adb_ports": [
+     "5555 (Amazon documents 5555-5585)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press Home. Open Settings (gear, far right).",
+     "Open My Fire TV, then About.",
+     "Highlight your device name (first line) and press Select 7 times until it says you are a developer.",
+     "Go back to My Fire TV. Open Developer Options.",
+     "Turn on ADB Debugging. (Optional: 'Apps from Unknown Sources' is only needed to install apps such as OmarchyTV.)",
+     "Find the TV's IP address under My Fire TV > About > Network. Spry TV usually finds it for you."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device.html",
+     "https://github.com/Gathin23/cleanyourtv"
+    ]
+   },
+   "adb": {
+    "all": {
+     "value": "ADB Debugging toggle opens network ADB on 5555 with an on-screen 'Allow USB debugging?' RSA prompt. No pairing code needed on Fire OS 5-8.",
+     "status": "verified",
+     "source": "https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device.html"
+    },
+    "fire_os_14": {
+     "value": "Fire OS 14 (Android 14 base, 2026 TVs) may require Wireless debugging pairing like Android 14 Google TV.",
+     "status": "unverified",
+     "source": "https://www.aftvnews.com/"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable Amazon bloat and ad services that the Fire OS lists mark safe (pm disable-user --user 0).",
+    "Lower animation scales.",
+    "Install OmarchyTV; Fire TV keeps forcing its own Home, so the launcher opens on boot/Home only via OmarchyTV's own method (limited)."
+   ],
+   "never_do": [
+    "disable com.amazon.tv.settings.v2, com.amazon.tv.oobe, com.amazon.device.controllermanager, com.amazon.tv.launcher in one tap",
+    "leave packages disabled during a Fire OS system update: Spry TV should offer 'Restore before update'"
+   ],
+   "requirements": [
+    "Same network",
+    "Developer Options > ADB Debugging On",
+    "Accept the debugging prompt on the TV"
+   ],
+   "debloat_list_key": {
+    "brand": "Amazon",
+    "family": "fire_os"
+   },
+   "notes": "Fire TV Stick (all gens), Stick Lite, Stick 4K / 4K Max (1st and 2nd gen), Fire TV Cube (2nd/3rd gen). Fire OS 5-8. On newer Fire OS the developer menu is hidden until you press Select 7 times on the device name.",
+   "status": "verified",
+   "remote_template": "fire_tv",
+   "developer_guide": "fire_tv"
+  },
+  {
+   "id": "fire-tv-edition-smart-tvs",
+   "brand": "Insignia / Toshiba / Pioneer / Hisense / TCL / Panasonic / Amazon Omni & 2/4-Series",
+   "os_family": "fire_os",
+   "years": "2018-2026",
+   "region": "US",
+   "easytv_support": "full",
+   "capabilities": [
+    "discover",
+    "adb_connect",
+    "debloat_disable_user",
+    "undo",
+    "install_launcher_limited",
+    "settings_tweaks"
+   ],
+   "discovery": {
+    "mdns": [
+     "_amzn-wplay._tcp (unverified)",
+     "_googlecast._tcp is NOT present on Fire TV"
+    ],
+    "ssdp": [
+     "urn:dial-multiscreen-org:service:dial:1 (DIAL)"
+    ],
+    "adb_ports": [
+     "5555 (Amazon documents 5555-5585)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press Home. Open Settings (gear, far right).",
+     "Open My Fire TV, then About.",
+     "Highlight your device name (first line) and press Select 7 times until it says you are a developer.",
+     "Go back to My Fire TV. Open Developer Options.",
+     "Turn on ADB Debugging. (Optional: 'Apps from Unknown Sources' is only needed to install apps such as OmarchyTV.)",
+     "Find the TV's IP address under My Fire TV > About > Network. Spry TV usually finds it for you."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device.html",
+     "https://github.com/Gathin23/cleanyourtv"
+    ]
+   },
+   "adb": {
+    "all": {
+     "value": "ADB Debugging toggle opens network ADB on 5555 with an on-screen 'Allow USB debugging?' RSA prompt. No pairing code needed on Fire OS 5-8.",
+     "status": "verified",
+     "source": "https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device.html"
+    },
+    "fire_os_14": {
+     "value": "Fire OS 14 (Android 14 base, 2026 TVs) may require Wireless debugging pairing like Android 14 Google TV.",
+     "status": "unverified",
+     "source": "https://www.aftvnews.com/"
+    }
+   },
+   "what_easytv_can_do": [
+    "Disable Amazon bloat and ad services that the Fire OS lists mark safe (pm disable-user --user 0).",
+    "Lower animation scales.",
+    "Install OmarchyTV; Fire TV keeps forcing its own Home, so the launcher opens on boot/Home only via OmarchyTV's own method (limited)."
+   ],
+   "never_do": [
+    "disable com.amazon.tv.settings.v2, com.amazon.tv.oobe, com.amazon.device.controllermanager, com.amazon.tv.launcher in one tap",
+    "leave packages disabled during a Fire OS system update: Spry TV should offer 'Restore before update'"
+   ],
+   "requirements": [
+    "Same network",
+    "Developer Options > ADB Debugging On",
+    "Accept the debugging prompt on the TV"
+   ],
+   "debloat_list_key": {
+    "brand": "Insignia / Toshiba / Pioneer / Hisense / TCL / Panasonic / Amazon Omni & 2/4-Series",
+    "family": "fire_os"
+   },
+   "notes": "Fire TV Edition smart TVs. Same menus as Fire TV sticks. TCL QM64L (2026) is the first US TV on Fire OS 14 (Android 14 base); treat pairing as possibly needed.",
+   "status": "unverified",
+   "remote_template": "fire_tv",
+   "developer_guide": "fire_tv"
+  },
+  {
+   "id": "amazon-fire-tv-stick-4k-select-vega",
+   "brand": "Amazon",
+   "os_family": "vega_os",
+   "years": "2025-2026",
+   "region": "US",
+   "easytv_support": "not_supported",
+   "capabilities": [
+    "discover_only",
+    "settings_guidance"
+   ],
+   "discovery": {
+    "mdns": [
+     "unknown"
+    ],
+    "ssdp": [
+     "DIAL (unverified)"
+    ]
+   },
+   "developer_mode": {
+    "exists": false,
+    "steps": [],
+    "status": "verified",
+    "source": [
+     "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
+    ]
+   },
+   "what_easytv_can_do": [
+    "Detect it and explain that it runs Vega OS (Linux), which does not take Android apps or standard ADB.",
+    "Settings tips only (turn off autoplay, data collection)."
+   ],
+   "notes": "Fire TV Stick 4K Select (launched Sept 30 2025) runs Vega OS: .vpkg apps from the Appstore only, no APK sideload. OmarchyTV lists it as not supported.",
+   "status": "verified"
+  },
+  {
+   "id": "samsung-tizen-2016-plus",
+   "brand": "Samsung",
+   "os_family": "tizen",
+   "years": "2016-2026",
+   "region": "US",
+   "easytv_support": "guided",
+   "capabilities": [
+    "discover",
+    "remote_control_ws",
+    "settings_guidance",
+    "launch_apps",
+    "omarchytv_web_build_experimental"
+   ],
+   "discovery": {
+    "ssdp": [
+     "urn:schemas-upnp-org:device:MediaRenderer:1",
+     "urn:samsung.com:device:RemoteControlReceiver:1"
+    ],
+    "ports": [
+     "8001 (ws, 2016+)",
+     "8002 (wss, newer firmware)",
+     "8080/55000 legacy pre-2016"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "Press Home and open Apps.",
+     "In Apps, press 1 2 3 4 5 on the remote (on remotes without number keys, use the on-screen number pad via the 123 button).",
+     "In the Developer mode popup, switch Developer mode On and type your iPhone's IP address as Host PC IP.",
+     "Turn the TV fully off and on (hold the power button until it restarts).",
+     "Note: this only lets signed developer apps be installed. It does not let any app remove Samsung's built-in apps."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.samsung.com/smarttv/develop/getting-started/using-sdk/tv-device.html"
+    ]
+   },
+   "control": {
+    "value": "Remote-control WebSocket (ws://IP:8001/api/v2/channels/samsung.remote.control?name=<base64>) sends key presses after the user accepts a prompt on the TV within 30 s. Set Settings > General > External Device Manager > Device Connect Manager > Access notification to 'First time only'. The installed-apps list call was removed on 2019+ firmware. 2014-2015 H/J models use an encrypted protocol: not supported.",
+    "status": "verified",
+    "source": "https://www.home-assistant.io/integrations/samsungtv/"
+   },
+   "what_easytv_can_do": [
+    "Find the TV and pair as a remote.",
+    "Walk the user through speed settings with step-by-step screens (turn off Auto Run Smart Hub/last app, Autorun Universal Guide, Viewing Information Services / interest-based ads, Auto Motion Plus where it lags, Instant On trade-offs, clear cache per app, Device Care > Start Device Care on 2022+).",
+    "Optional 'drive it for me' mode: Spry TV presses the remote keys over the network while the user watches (v2 idea; menus differ by year, so risky)."
+   ],
+   "cannot": [
+    "Remove or disable Samsung's built-in apps (no ADB, Tizen apps must be signed).",
+    "Install OmarchyTV without the user's own Samsung developer certificate (Tizen build is unsigned)."
+   ],
+   "requirements": [
+    "Same network",
+    "Accept the remote prompt once"
+   ],
+   "status": "verified",
+   "remote_template": "samsung",
+   "settings_guide": "samsung"
+  },
+  {
+   "id": "lg-webos-2016-plus",
+   "brand": "LG",
+   "os_family": "webos",
+   "years": "2016-2026",
+   "region": "US",
+   "easytv_support": "guided",
+   "capabilities": [
+    "discover",
+    "remote_control_ssap",
+    "launch_apps",
+    "settings_guidance"
+   ],
+   "discovery": {
+    "ssdp": [
+     "urn:lge-com:service:webos-second-screen:1",
+     "urn:schemas-upnp-org:device:MediaRenderer:1"
+    ],
+    "ports": [
+     "3000 (ws)",
+     "3001 (wss, newer firmware)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "This needs a free LG developer account and the 'Developer Mode' app from the LG Content Store.",
+     "Install Developer Mode, sign in with the LG developer account, turn Dev Mode Status On and let the TV restart.",
+     "The session lasts a limited time and must be extended in the app ('EXTEND').",
+     "Note: it only allows installing your own webOS apps (ipk). It cannot remove LG's built-in apps."
+    ],
+    "status": "verified",
+    "source": [
+     "https://webostv.developer.lge.com/develop/getting-started/developer-mode-app"
+    ]
+   },
+   "control": {
+    "value": "SSAP WebSocket: pair once by accepting the prompt on the TV; can send buttons, launch apps, change volume/input, show toasts. 'LG Connect Apps' (Settings > General > External Devices / Mobile TV On) must be on.",
+    "status": "verified",
+    "source": "https://www.home-assistant.io/integrations/webostv/"
+   },
+   "what_easytv_can_do": [
+    "Find and pair as a remote.",
+    "Guided settings: turn off Live Plus / ACR ('Viewing Information'), 'Home Auto Launch', 'Home Promotion', 'Content Recommendation', 'Who.Where.What?' ads, Quick Start+ trade-off; clear Home dashboard."
+   ],
+   "cannot": [
+    "Remove LG's built-in apps.",
+    "Install OmarchyTV without an LG developer session (webOS ipk is still in testing upstream)."
+   ],
+   "requirements": [
+    "Same network",
+    "LG Connect Apps on"
+   ],
+   "status": "verified",
+   "remote_template": "lg",
+   "settings_guide": "lg"
+  },
+  {
+   "id": "roku-tv-and-players",
+   "brand": "Roku / TCL Roku TV / Hisense Roku TV / Sharp, Philips, Insignia, Onn, Westinghouse Roku TV",
+   "os_family": "roku_os",
+   "years": "2016-2026",
+   "region": "US",
+   "easytv_support": "guided",
+   "capabilities": [
+    "discover",
+    "remote_control_ecp",
+    "launch_apps",
+    "settings_guidance"
+   ],
+   "discovery": {
+    "ssdp": [
+     "M-SEARCH to 239.255.255.250:1900 with ST: roku:ecp"
+    ],
+    "ports": [
+     "8060 (HTTP ECP)"
+    ]
+   },
+   "developer_mode": {
+    "exists": true,
+    "steps": [
+     "On the Roku remote press: Home 3 times, Up 2 times, Right, Left, Right, Left, Right.",
+     "The Developer Settings screen opens. Enable the installer and set a password.",
+     "Note: Roku allows only one side-loaded developer channel and no removal of built-in apps. Spry TV does not need developer mode for Roku: it uses Settings > System > Advanced system settings > Control by mobile apps > Network access = Enabled (or Default) instead."
+    ],
+    "status": "verified",
+    "source": [
+     "https://developer.roku.com/docs/developer-program/getting-started/developer-setup.md"
+    ]
+   },
+   "control": {
+    "value": "External Control Protocol: GET /query/device-info, /query/apps; POST /keypress/<Key>, /launch/<appId>. Since Roku OS 14.1, keypress/launch need Settings > System > Advanced system settings > Control by mobile apps > Network access set to Enabled/Default (not Limited/Disabled).",
+    "status": "verified",
+    "source": "https://developer.roku.com/docs/developer-program/dev-tools/external-control-api.md"
+   },
+   "what_easytv_can_do": [
+    "Find the Roku, show model and OS, list installed channels.",
+    "Guided settings: turn off Auto-adjust/'Use info from TV inputs' (ACR), 'Limit ad tracking', disable featured/sponsored home rows where offered, remove unused channels (user does it; Spry TV can open each channel's screen)."
+   ],
+   "cannot": [
+    "Remove built-in features or ads.",
+    "Install OmarchyTV (Roku is not supported upstream)."
+   ],
+   "requirements": [
+    "Same network",
+    "Control by mobile apps allowed"
+   ],
+   "status": "verified",
+   "remote_template": "roku",
+   "settings_guide": "roku"
+  },
+  {
+   "id": "vizio-smartcast-2016-plus",
+   "brand": "Vizio",
+   "os_family": "smartcast",
+   "years": "2016-2026",
+   "region": "US",
+   "easytv_support": "guided",
+   "capabilities": [
+    "discover",
+    "remote_control_api",
+    "settings_guidance"
+   ],
+   "discovery": {
+    "mdns": [
+     "_viziocast._tcp (unverified)",
+     "_googlecast._tcp (SmartCast has built-in Chromecast)"
+    ],
+    "ports": [
+     "7345 (newer)",
+     "9000 (older 2016-2017)"
+    ]
+   },
+   "developer_mode": {
+    "exists": false,
+    "steps": [],
+    "status": "verified",
+    "source": [
+     "https://www.home-assistant.io/integrations/vizio/"
+    ]
+   },
+   "control": {
+    "value": "SmartCast local API with a 4-digit PIN shown on the TV: keys, inputs, launch apps, read some settings.",
+    "status": "verified",
+    "source": "https://www.home-assistant.io/integrations/vizio/"
+   },
+   "what_easytv_can_do": [
+    "Find and pair.",
+    "Guided settings: turn off Viewing Data (ACR), WatchFree+ autoplay, Eco/Quick start trade-off."
+   ],
+   "cannot": [
+    "Remove apps (no developer mode)."
+   ],
+   "notes": "Walmart bought Vizio in 2024; newer models may move to a different OS. Recheck yearly.",
+   "status": "verified",
+   "remote_template": "vizio",
+   "settings_guide": "vizio"
+  },
+  {
+   "id": "hisense-vidaa",
+   "brand": "Hisense / Toshiba (VIDAA models)",
+   "os_family": "vidaa",
+   "years": "2019-2026",
+   "region": "US",
+   "easytv_support": "guided",
+   "capabilities": [
+    "discover",
+    "settings_guidance",
+    "omarchytv_web_build_experimental"
+   ],
+   "discovery": {
+    "ssdp": [
+     "DIAL / MediaRenderer (unverified)"
+    ],
+    "ports": [
+     "36669 MQTT remote (unverified, community)"
+    ]
+   },
+   "developer_mode": {
+    "exists": false,
+    "steps": [],
+    "status": "unverified",
+    "source": [
+     "https://github.com/search?q=vidaa-edge (experimental community project; not verified)"
+    ]
+   },
+   "what_easytv_can_do": [
+    "Detect and give settings tips (turn off ACR 'Viewing Information Services', autoplay)."
+   ],
+   "cannot": [
+    "Remove apps. The old 'hisense://debug' trick no longer works on current firmware.",
+    "OmarchyTV VIDAA build is experimental and must be served from a computer."
+   ],
+   "status": "unverified",
+   "remote_template": "android_tv",
+   "settings_guide": "vidaa"
+  },
+  {
+   "id": "apple-tv",
+   "brand": "Apple",
+   "os_family": "tvos",
+   "years": "2015-2026",
+   "region": "US",
+   "easytv_support": "not_supported",
+   "capabilities": [
+    "discover_only"
+   ],
+   "discovery": {
+    "mdns": [
+     "_airplay._tcp",
+     "_companion-link._tcp"
+    ]
+   },
+   "what_easytv_can_do": [
+    "Detect and say it is already clean; no changes needed or possible."
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "older-or-unknown-smart-tv",
+   "brand": "Other (Westinghouse, Element, JVC, RCA, Polaroid, etc.)",
+   "os_family": "varies",
+   "years": "2016-2026",
+   "region": "US",
+   "easytv_support": "by_os",
+   "notes": "Most budget brands ship Roku TV, Fire TV, or Google TV; Spry TV classifies by the protocols it sees (Cast/Android TV Remote → Android family, ECP → Roku, Fire DIAL → Fire OS).",
+   "status": "unverified"
+  }
+ ],
+ "guides": {
+  "android_tv": {
+   "steps": [
+    {
+     "title": "Open Settings",
+     "detail": "Press Home. Move up to the gear at the top right and press OK.",
+     "highlight": "home"
+    },
+    {
+     "title": "Open About",
+     "detail": "Go to Device Preferences, then About. On older TVs, About is right on the Settings page, near the bottom.",
+     "highlight": "down",
+     "on_screen": [
+      "Settings",
+      "Device Preferences",
+      "About"
+     ]
+    },
+    {
+     "title": "Press OK 7 times on Build",
+     "detail": "Move all the way down to the last line, called Build or Android TV OS build. Press OK 7 times, until the TV says you are a developer.",
+     "highlight": "ok",
+     "taps": 7,
+     "on_screen": [
+      "About",
+      "Build"
+     ]
+    },
+    {
+     "title": "Open Developer options",
+     "detail": "Press Back once. A new line called Developer options has appeared. Open it.",
+     "highlight": "back",
+     "on_screen": [
+      "Device Preferences",
+      "Developer options"
+     ]
+    },
+    {
+     "title": "Turn on USB debugging",
+     "detail": "Move down to USB debugging (some TVs say ADB debugging or Network debugging) and press OK. If the TV asks if you are sure, pick OK.",
+     "highlight": "ok",
+     "on_screen": [
+      "Developer options",
+      "USB debugging"
+     ]
+    }
+   ]
+  },
+  "google_tv": {
+   "steps": [
+    {
+     "title": "Open Settings",
+     "detail": "Press the gear button. No gear button? Press Home, then move to the picture at the top right and pick Settings.",
+     "highlight": "settings"
+    },
+    {
+     "title": "Open About",
+     "detail": "Go to System, then About.",
+     "highlight": "down",
+     "on_screen": [
+      "Settings",
+      "System",
+      "About"
+     ]
+    },
+    {
+     "title": "Press OK 7 times on the build line",
+     "detail": "Move down to Android TV OS build. Press OK 7 times, until the TV says you are a developer.",
+     "highlight": "ok",
+     "taps": 7,
+     "on_screen": [
+      "About",
+      "Android TV OS build"
+     ]
+    },
+    {
+     "title": "Open Developer options",
+     "detail": "Press Back once. A new line called Developer options has appeared. Open it.",
+     "highlight": "back",
+     "on_screen": [
+      "System",
+      "Developer options"
+     ]
+    },
+    {
+     "title": "Turn on USB debugging",
+     "detail": "Move down to USB debugging and press OK. If the TV asks if you are sure, pick OK.",
+     "highlight": "ok",
+     "on_screen": [
+      "Developer options",
+      "USB debugging"
+     ]
+    }
+   ]
+  },
+  "shield": {
+   "steps": [
+    {
+     "title": "Open Settings",
+     "detail": "Press Home. Move up to the gear at the top right and press OK.",
+     "highlight": "home"
+    },
+    {
+     "title": "Open About",
+     "detail": "Go to Device Preferences, then About.",
+     "highlight": "down",
+     "on_screen": [
+      "Settings",
+      "Device Preferences",
+      "About"
+     ]
+    },
+    {
+     "title": "Press OK 7 times on Build",
+     "detail": "Move down to Build. Press OK 7 times, until it says you are a developer.",
+     "highlight": "ok",
+     "taps": 7,
+     "on_screen": [
+      "About",
+      "Build"
+     ]
+    },
+    {
+     "title": "Open Developer options",
+     "detail": "Press Back once, then open Developer options.",
+     "highlight": "back",
+     "on_screen": [
+      "Device Preferences",
+      "Developer options"
+     ]
+    },
+    {
+     "title": "Turn on Network debugging",
+     "detail": "Move down to Network debugging and press OK. Pick OK if it asks.",
+     "highlight": "ok",
+     "on_screen": [
+      "Developer options",
+      "Network debugging"
+     ]
+    }
+   ]
+  },
+  "fire_tv": {
+   "steps": [
+    {
+     "title": "Open Settings",
+     "detail": "Press Home. Move all the way right to the gear and press the round Select button.",
+     "highlight": "home"
+    },
+    {
+     "title": "Open My Fire TV",
+     "detail": "Move to My Fire TV (some TVs call it Device & Software), then open About.",
+     "highlight": "right",
+     "on_screen": [
+      "Settings",
+      "My Fire TV",
+      "About"
+     ]
+    },
+    {
+     "title": "Press Select 7 times on the name",
+     "detail": "Stay on the first line, your Fire TV's name. Press Select 7 times, until it says you are a developer.",
+     "highlight": "ok",
+     "taps": 7,
+     "on_screen": [
+      "About",
+      "Fire TV name"
+     ]
+    },
+    {
+     "title": "Open Developer Options",
+     "detail": "Press Back once. Developer Options is now in the list. Open it.",
+     "highlight": "back",
+     "on_screen": [
+      "My Fire TV",
+      "Developer Options"
+     ]
+    },
+    {
+     "title": "Turn on ADB Debugging",
+     "detail": "Pick ADB Debugging, so it says On.",
+     "highlight": "ok",
+     "on_screen": [
+      "Developer Options",
+      "ADB Debugging"
+     ]
+    }
+   ]
+  },
+  "wireless_pairing": {
+   "steps": [
+    {
+     "title": "Open Wireless debugging",
+     "detail": "In Developer options, open Wireless debugging and pick Enabled. If the TV asks about this network, tick Always allow, then pick Allow. This needs Wi-Fi, so it won't work if your TV uses a network cable. Don't see the line? Your TV doesn't have it, so go Back and check that USB debugging is on.",
+     "highlight": "ok",
+     "on_screen": [
+      "Developer options",
+      "Wireless debugging"
+     ]
+    },
+    {
+     "title": "Show the pairing code",
+     "detail": "On the same page, pick Pair device with pairing code. Keep the code on the screen, and Spry TV will ask for the 6 numbers.",
+     "highlight": "ok",
+     "on_screen": [
+      "Wireless debugging",
+      "Pair device with pairing code"
+     ]
+    }
+   ]
+  }
+ },
+ "settings_guides": {
+  "samsung": {
+   "tips": [
+    {
+     "title": "Go straight to your last input",
+     "why": "The TV stops opening its app page each time you turn it on.",
+     "path": [
+      "Settings",
+      "All Settings",
+      "General & Privacy",
+      "Start Screen Option",
+      "Start with Smart Hub Home: Off"
+     ],
+     "highlight": "settings",
+     "note": "Before 2022: Settings, General, Smart Features, Autorun Smart Hub."
+    },
+    {
+     "title": "Stop the last app from reopening",
+     "why": "The TV starts without loading an app first.",
+     "path": [
+      "Settings",
+      "All Settings",
+      "General & Privacy",
+      "Start Screen Option",
+      "Autorun Last App: Off"
+     ],
+     "highlight": "settings",
+     "note": "Before 2022: Settings, General, Smart Features, Autorun Last App."
+    },
+    {
+     "title": "Stop the TV tracking what you watch",
+     "why": "The TV stops recognizing what is on screen to pick ads.",
+     "path": [
+      "Settings",
+      "All Settings",
+      "General & Privacy",
+      "Privacy Choices",
+      "Viewing Information Services: Off"
+     ],
+     "highlight": "settings",
+     "note": "Older TVs: look under Terms & Privacy or Support."
+    },
+    {
+     "title": "Turn off ads picked for you",
+     "why": "Ads stop using what you do on the TV.",
+     "path": [
+      "Settings",
+      "All Settings",
+      "General & Privacy",
+      "Privacy Choices",
+      "Interest-Based Advertising: Off"
+     ],
+     "highlight": "settings"
+    },
+    {
+     "title": "Restart the TV fully",
+     "why": "This clears out stuck apps. Hold the power button until the TV turns off and on again.",
+     "path": [
+      "Hold Power for about 5 seconds"
+     ],
+     "highlight": "power"
+    }
+   ]
+  },
+  "lg": {
+   "tips": [
+    {
+     "title": "Remove the big ad on Home",
+     "why": "The top of the Home page stops showing promotions.",
+     "path": [
+      "Settings",
+      "All Settings",
+      "General",
+      "System",
+      "Additional Settings",
+      "Home Settings",
+      "Home Promotion: Off"
+     ],
+     "highlight": "settings"
+    },
+    {
+     "title": "Turn off content suggestions",
+     "why": "Home loads less when it opens.",
+     "path": [
+      "Settings",
+      "All Settings",
+      "General",
+      "System",
+      "Additional Settings",
+      "Home Settings",
+      "Content Recommendation: Off"
+     ],
+     "highlight": "settings"
+    },
+    {
+     "title": "Go straight to your last input",
+     "why": "The TV stops opening Home each time you turn it on.",
+     "path": [
+      "Settings",
+      "All Settings",
+      "General",
+      "System",
+      "Additional Settings",
+      "Home Settings",
+      "Home Auto Launch: Off"
+     ],
+     "highlight": "settings",
+     "note": "2023 and newer: look for Power On Screen and pick Recent Input."
+    },
+    {
+     "title": "Stop the TV tracking what you watch",
+     "why": "LG calls this Live Plus. It can turn back on after an update, so check it now and then.",
+     "path": [
+      "Settings",
+      "All Settings",
+      "General",
+      "System",
+      "Additional Settings",
+      "Live Plus: Off"
+     ],
+     "highlight": "settings"
+    },
+    {
+     "title": "Restart the TV fully",
+     "why": "Unplug the TV for one minute, then plug it back in. This clears out stuck apps.",
+     "path": [
+      "Unplug for 1 minute"
+     ],
+     "highlight": "power"
+    }
+   ]
+  },
+  "roku": {
+   "tips": [
+    {
+     "title": "Stop the TV tracking what you watch",
+     "why": "Only Roku TVs have this. Sticks and boxes skip it.",
+     "path": [
+      "Settings",
+      "Privacy",
+      "Smart TV Experience",
+      "Use Info from TV Inputs: Off"
+     ],
+     "highlight": "home"
+    },
+    {
+     "title": "Turn off ads picked for you",
+     "why": "Ads stop using what you do on the Roku.",
+     "path": [
+      "Settings",
+      "Privacy",
+      "Advertising",
+      "Limit or personalize ads"
+     ],
+     "highlight": "home",
+     "note": "The exact words depend on your Roku version."
+    },
+    {
+     "title": "Remove channels you don't use",
+     "why": "Highlight a channel on Home, press the star button, then pick Remove channel.",
+     "path": [
+      "Home",
+      "A channel you don't use",
+      "Star button",
+      "Remove channel"
+     ],
+     "highlight": "options"
+    },
+    {
+     "title": "Restart the Roku",
+     "why": "This clears out stuck channels and often fixes slow menus.",
+     "path": [
+      "Settings",
+      "System",
+      "Power",
+      "System restart"
+     ],
+     "highlight": "home",
+     "note": "Some Rokus show System restart right under System."
+    }
+   ]
+  },
+  "vizio": {
+   "tips": [
+    {
+     "title": "Stop the TV tracking what you watch",
+     "why": "Vizio calls this Viewing Data.",
+     "path": [
+      "Menu",
+      "All Settings",
+      "Privacy & Legal",
+      "Viewing Data: Off"
+     ],
+     "highlight": "settings",
+     "note": "Older TVs: System, Reset & Admin, Viewing Data."
+    },
+    {
+     "title": "Choose faster start-up",
+     "why": "The TV wakes up sooner, but uses a little more power while off.",
+     "path": [
+      "Menu",
+      "All Settings",
+      "System",
+      "Power Mode: Quick Start"
+     ],
+     "highlight": "settings",
+     "note": "Names differ by year."
+    },
+    {
+     "title": "Restart the TV fully",
+     "why": "Unplug the TV for one minute, then plug it back in.",
+     "path": [
+      "Unplug for 1 minute"
+     ],
+     "highlight": "power"
+    }
+   ]
+  },
+  "vidaa": {
+   "tips": [
+    {
+     "title": "Stop the TV tracking what you watch",
+     "why": "Check it again after a restart. Some owners say it turns itself back on.",
+     "path": [
+      "Settings",
+      "System",
+      "Privacy",
+      "Viewing Information Services: Off"
+     ],
+     "highlight": "settings",
+     "note": "Some TVs: System, Advanced Settings, Enhanced Viewing Settings."
+    },
+    {
+     "title": "Turn off ads picked for you",
+     "why": "Ads and suggestions stop using what you watch.",
+     "path": [
+      "Settings",
+      "System",
+      "Advanced Settings",
+      "Personalized Ads: Off"
+     ],
+     "highlight": "settings"
+    },
+    {
+     "title": "Restart the TV fully",
+     "why": "Unplug the TV for one minute, then plug it back in.",
+     "path": [
+      "Unplug for 1 minute"
+     ],
+     "highlight": "power"
+    }
+   ]
+  }
+ }
+}
