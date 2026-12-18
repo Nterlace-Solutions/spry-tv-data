@@ -81,7 +81,7 @@
    "Skip the current Home owner unless another enabled app answers HOME (`cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME`).",
    "Skip setupwraith if `dumpsys wifi` shows it owns a saved network, or if it still answers HOME.",
    "Before disabling a screensaver package, read and save `settings get secure screensaver_components` and point it at a remaining dream.",
-   "Record `pm list packages -d` before any change; undo = `pm enable <pkg>` for every package Spry TV disabled.",
+   "Record `pm list packages -d` before any change; undo = `pm enable <pkg>` for every package SpryTV disabled.",
    "Fire OS: some packages are protected (pm says Cannot disable a protected package) — treat as skipped, not an error. Offer Restore before a Fire OS update (cleanyourtv list notes an OTA that broke Settings until restored).",
    "Never `pm uninstall`, never root, never touch DNS/private_dns_* as part of a speed-up."
   ]
@@ -154,7 +154,7 @@
      "of_lists": 340,
      "note": "Chromecast built-in",
      "guard": "casting_remote",
-     "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+     "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
     },
     {
      "package": "com.google.android.tv.remote.service",
@@ -162,7 +162,7 @@
      "of_lists": 340,
      "note": "Android TV phone-app remote",
      "guard": "casting_remote",
-     "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+     "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
     },
     {
      "package": "com.tcl.tv.tclhome_passive",
@@ -3209,7 +3209,7 @@
      "of_lists": 193,
      "note": "Chromecast built-in",
      "guard": "casting_remote",
-     "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+     "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
     },
     {
      "package": "com.google.android.tv.remote.service",
@@ -3217,7 +3217,7 @@
      "of_lists": 193,
      "note": "Google TV phone remote",
      "guard": "casting_remote",
-     "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+     "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
     },
     {
      "package": "com.vt.alexa",
@@ -5458,7 +5458,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in receiver",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -5877,7 +5877,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.tungsten.setupwraith",
@@ -8778,7 +8778,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -8998,7 +8998,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in; re-enable to cast from phones",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [],
@@ -9817,7 +9817,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in (casting also needs setupwraith)",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.apps.tv.dreamx",
@@ -9920,7 +9920,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in receiver (casting to the TV)",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.apps.tv.dreamx",
@@ -10561,7 +10561,7 @@
       "of_lists": 1,
       "note": "phone-as-remote (Google TV app)",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.backdrop",
@@ -10899,7 +10899,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.tungsten.setupwraith",
@@ -11105,7 +11105,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.apps.tv.dreamx",
@@ -11282,7 +11282,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.tvlauncher",
@@ -11491,7 +11491,7 @@
       "of_lists": 51,
       "note": "phone-app remote (casting does not need it)",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.tcl.tv.tclhome_master",
@@ -11507,7 +11507,7 @@
       "of_lists": 51,
       "note": "Cast receiver: casting from a phone stops working",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -12650,7 +12650,7 @@
       "of_lists": 45,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.tv.remote.service",
@@ -12658,7 +12658,7 @@
       "of_lists": 45,
       "note": "Google TV phone-app remote, and the remote mic's bridge on this build (#1441): comment out with katniss to keep voice",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -16652,7 +16652,7 @@
       "of_lists": 5,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -17655,7 +17655,7 @@
       "of_lists": 1,
       "note": "Android phone-as-remote app; Chromecast is mediashell",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -19527,7 +19527,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.backdrop",
@@ -20299,7 +20299,7 @@
       "of_lists": 6,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -20480,7 +20480,7 @@
       "of_lists": 1,
       "note": "Cast",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.tv.remote.service",
@@ -20488,7 +20488,7 @@
       "of_lists": 1,
       "note": "Control the TV from a phone (carries the mic, #1441; see the header)",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -20903,7 +20903,7 @@
       "of_lists": 10,
       "note": "Chromecast built-in (~26 MB at idle)",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.katniss",
@@ -21608,7 +21608,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in (26 MB in the background)",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -22841,7 +22841,7 @@
       "of_lists": 35,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.leanbacklauncher",
@@ -22857,7 +22857,7 @@
       "of_lists": 35,
       "note": "Google TV / Android TV Remote phone app",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -25236,7 +25236,7 @@
       "of_lists": 6,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.tv.remote.service",
@@ -25244,7 +25244,7 @@
       "of_lists": 6,
       "note": "Android TV phone remote",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -25431,7 +25431,7 @@
       "of_lists": 6,
       "note": "Chromecast, off by choice",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -25974,7 +25974,7 @@
       "of_lists": 33,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.tvlauncher",
@@ -25998,7 +25998,7 @@
       "of_lists": 33,
       "note": "Android TV phone-app remote",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.tungsten.setupwraith",
@@ -26805,7 +26805,7 @@
       "of_lists": 21,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      },
      {
       "package": "com.google.android.apps.tv.launcherx",
@@ -29218,7 +29218,7 @@
       "of_lists": 1,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -30505,7 +30505,7 @@
       "of_lists": 5,
       "note": "Google TV phone remote",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [
@@ -30698,7 +30698,7 @@
       "of_lists": 4,
       "note": "Chromecast built-in",
       "guard": "casting_remote",
-      "condition": "Chromecast / phone remote. Spry TV and phone remotes may depend on it."
+      "condition": "Chromecast / phone remote. SpryTV and phone remotes may depend on it."
      }
     ],
     "user_choice": [

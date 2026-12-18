@@ -5,8 +5,8 @@
  "min_app_version": "1.0",
  "files": {
   "data/debloat-lists.json": {
-   "sha256": "e6ec31f3b33fb873d8809bf6c9b98bdbba4cd936b689ac7785dd8f15214beff6",
-   "bytes": 767822
+   "sha256": "5cfe7afbe342d5445e62b94c65ed2550b95208de66a49bee37eed0d22e795cd5",
+   "bytes": 767784
   },
   "data/debloat-models.json": {
    "sha256": "324682d84a12ccffb5db89558579342368ff4c7d253343d50e84a860369a2df3",
@@ -17,8 +17,8 @@
    "bytes": 808
   },
   "data/tv-database.json": {
-   "sha256": "bfa698fa29304ab9d8b394994529f37ec5ce8b49709882b142ec09ebaf8fe301",
-   "bytes": 79524
+   "sha256": "9345acd7f736f17166a81d5c20080d74d6b6c3e59aaa014b94bb3c83183d3c81",
+   "bytes": 79498
   }
  }
 }

@@ -1,7 +1,7 @@
 MIT License
 
 Copyright (c) 2026 CleanYourTV contributors (Gathin) for material derived from https://github.com/Gathin23/cleanyourtv
-Copyright (c) 2026 the Spry TV authors for all other material
+Copyright (c) 2026 the SpryTV authors for all other material
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

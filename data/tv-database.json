@@ -3,10 +3,10 @@
  "generated": "2026-12-18",
  "scope": "US smart TVs and streaming devices sold 2016-2026, one entry per brand + OS family + year range",
  "support_levels": {
-  "full": "Spry TV connects with ADB over Wi-Fi, disables bloat with one tap, can install a launcher, and can undo everything.",
-  "guided": "Spry TV finds the TV and pairs as a network remote, then shows step-by-step screens for the speed and privacy settings. No app removal is possible on this platform.",
-  "not_supported": "Spry TV detects it and explains why there is nothing it can change.",
-  "by_os": "Depends on the OS the TV runs; Spry TV decides after discovery."
+  "full": "SpryTV connects with ADB over Wi-Fi, disables bloat with one tap, can install a launcher, and can undo everything.",
+  "guided": "SpryTV finds the TV and pairs as a network remote, then shows step-by-step screens for the speed and privacy settings. No app removal is possible on this platform.",
+  "not_supported": "SpryTV detects it and explains why there is nothing it can change.",
+  "by_os": "Depends on the OS the TV runs; SpryTV decides after discovery."
  },
  "status_meaning": {
   "verified": "Read on the maker's own page or a primary source on 2026-12-18 (or earlier in this research).",
@@ -45,7 +45,7 @@
    "os_family": "android_tv",
    "years": "2016-2020",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -100,7 +100,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -132,7 +132,7 @@
    "os_family": "google_tv",
    "years": "2021-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -162,7 +162,7 @@
      "Open System, then About.",
      "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
      "Go back to System. Open Developer options.",
-     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; SpryTV will ask for the 6-digit code."
     ],
     "status": "verified",
     "source": [
@@ -187,7 +187,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -210,7 +210,7 @@
    },
    "status": "verified",
    "notes": "Sony moved its whole 2021 lineup to Google TV (Android TV 10/11 base, later 12-14). Some 2020 X900H/X950H got a later update. com.sony.dtv.tvx is the TV core: never touch.",
-   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. SpryTV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
    "remote_template": "sony",
    "developer_guide": "google_tv"
   },
@@ -220,7 +220,7 @@
    "os_family": "android_tv",
    "years": "2018-2021",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -275,7 +275,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -307,7 +307,7 @@
    "os_family": "google_tv",
    "years": "2021-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -337,7 +337,7 @@
      "Open System, then About.",
      "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
      "Go back to System. Open Developer options.",
-     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; SpryTV will ask for the 6-digit code."
     ],
     "status": "verified",
     "source": [
@@ -362,7 +362,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -384,8 +384,8 @@
     "family": "google_tv"
    },
    "status": "unverified",
-   "notes": "TCL's US Google TV models: 4/5/6-Series Google TV (2022+), and the 2024+ QM7/QM8/Q6/Q7/S5 Google TV lines. TCL keeps resetting the Home preference: Spry TV should not promise a launcher swap on TCL without the HomeOverride method. TCL SmartConnect (com.google.android.apps.nbu.smartconnect.tv) runs a local VPN that can break DNS; it is a good disable candidate.",
-   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "notes": "TCL's US Google TV models: 4/5/6-Series Google TV (2022+), and the 2024+ QM7/QM8/Q6/Q7/S5 Google TV lines. TCL keeps resetting the Home preference: SpryTV should not promise a launcher swap on TCL without the HomeOverride method. TCL SmartConnect (com.google.android.apps.nbu.smartconnect.tv) runs a local VPN that can break DNS; it is a good disable candidate.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. SpryTV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
    "remote_template": "google_tv",
    "developer_guide": "google_tv"
   },
@@ -395,7 +395,7 @@
    "os_family": "android_tv",
    "years": "2018-2021",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -450,7 +450,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -482,7 +482,7 @@
    "os_family": "google_tv",
    "years": "2021-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -512,7 +512,7 @@
      "Open System, then About.",
      "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
      "Go back to System. Open Developer options.",
-     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; SpryTV will ask for the 6-digit code."
     ],
     "status": "verified",
     "source": [
@@ -537,7 +537,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -560,7 +560,7 @@
    },
    "status": "unverified",
    "notes": "Hisense U6/U7/U8 Google TV lines (U8QG tested with OmarchyTV). Over Ethernet, ADB only answers after a one-time Wi-Fi Wireless debugging pairing (OmarchyTV issue #102).",
-   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. SpryTV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
    "remote_template": "google_tv",
    "developer_guide": "google_tv"
   },
@@ -570,7 +570,7 @@
    "os_family": "android_tv",
    "years": "2016-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -625,7 +625,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -657,7 +657,7 @@
    "os_family": "android_tv",
    "years": "2018-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -712,7 +712,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -744,7 +744,7 @@
    "os_family": "google_tv",
    "years": "2020-2024",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -774,7 +774,7 @@
      "Open System, then About.",
      "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
      "Go back to System. Open Developer options.",
-     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; SpryTV will ask for the 6-digit code."
     ],
     "status": "verified",
     "source": [
@@ -799,7 +799,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -822,7 +822,7 @@
    },
    "status": "verified",
    "notes": "Chromecast with Google TV (4K 2020, HD 2022). The 4K model updated to Android 14 in 2024-2025, so it now needs Wireless debugging pairing.",
-   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. SpryTV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
    "remote_template": "google_tv",
    "developer_guide": "google_tv"
   },
@@ -832,7 +832,7 @@
    "os_family": "google_tv",
    "years": "2024-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -862,7 +862,7 @@
      "Open System, then About.",
      "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
      "Go back to System. Open Developer options.",
-     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; SpryTV will ask for the 6-digit code."
     ],
     "status": "verified",
     "source": [
@@ -887,7 +887,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -910,7 +910,7 @@
    },
    "status": "verified",
    "notes": "Google TV Streamer (2024) ships with Android 14: Wireless debugging pairing required. Tested with OmarchyTV.",
-   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. SpryTV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
    "remote_template": "google_tv",
    "developer_guide": "google_tv"
   },
@@ -920,7 +920,7 @@
    "os_family": "android_tv",
    "years": "2015-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -975,7 +975,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -1007,7 +1007,7 @@
    "os_family": "google_tv",
    "years": "2021-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -1037,7 +1037,7 @@
      "Open System, then About.",
      "Scroll to 'Android TV OS build' and press OK/Select 7 times until it says 'You are now a developer'.",
      "Go back to System. Open Developer options.",
-     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; Spry TV will ask for the 6-digit code."
+     "Turn on 'USB debugging'. On Android 11+ also turn on 'Wireless debugging', open it and pick 'Pair device with pairing code'. Keep that screen open; SpryTV will ask for the 6-digit code."
     ],
     "status": "verified",
     "source": [
@@ -1062,7 +1062,7 @@
      "source": "https://community.home-assistant.io/ (thread: Android TV integration and Android 14 wireless debugging)"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable preinstalled bloat with 'pm disable-user --user 0' (fully reversible with 'pm enable').",
     "Turn off/shorten animations (settings put global window_animation_scale/transition_animation_scale/animator_duration_scale 0.5 or 0).",
     "Stop ad/recommendation services the brand list marks safe.",
@@ -1085,7 +1085,7 @@
    },
    "status": "unverified",
    "notes": "onn. Google TV 4K box / Pro / stick. Same steps as Google TV.",
-   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. Spry TV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
+   "launcher_notes": "Google TV ignores 'set-home-activity' (prints Success but Home still opens Google TV), and disabling the stock launcher makes Home open a recovery screen. OmarchyTV solves this with its HomeOverride accessibility service. SpryTV must never disable com.google.android.apps.tv.launcherx or com.google.android.tungsten.setupwraith in one tap.",
    "remote_template": "google_tv",
    "developer_guide": "google_tv"
   },
@@ -1095,7 +1095,7 @@
    "os_family": "fire_os",
    "years": "2016-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -1124,7 +1124,7 @@
      "Highlight your device name (first line) and press Select 7 times until it says you are a developer.",
      "Go back to My Fire TV. Open Developer Options.",
      "Turn on ADB Debugging. (Optional: 'Apps from Unknown Sources' is only needed to install apps such as OmarchyTV.)",
-     "Find the TV's IP address under My Fire TV > About > Network. Spry TV usually finds it for you."
+     "Find the TV's IP address under My Fire TV > About > Network. SpryTV usually finds it for you."
     ],
     "status": "verified",
     "source": [
@@ -1144,14 +1144,14 @@
      "source": "https://www.aftvnews.com/"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable Amazon bloat and ad services that the Fire OS lists mark safe (pm disable-user --user 0).",
     "Lower animation scales.",
     "Install OmarchyTV; Fire TV keeps forcing its own Home, so the launcher opens on boot/Home only via OmarchyTV's own method (limited)."
    ],
    "never_do": [
     "disable com.amazon.tv.settings.v2, com.amazon.tv.oobe, com.amazon.device.controllermanager, com.amazon.tv.launcher in one tap",
-    "leave packages disabled during a Fire OS system update: Spry TV should offer 'Restore before update'"
+    "leave packages disabled during a Fire OS system update: SpryTV should offer 'Restore before update'"
    ],
    "requirements": [
     "Same network",
@@ -1173,7 +1173,7 @@
    "os_family": "fire_os",
    "years": "2018-2026",
    "region": "US",
-   "easytv_support": "full",
+   "sprytv_support": "full",
    "capabilities": [
     "discover",
     "adb_connect",
@@ -1202,7 +1202,7 @@
      "Highlight your device name (first line) and press Select 7 times until it says you are a developer.",
      "Go back to My Fire TV. Open Developer Options.",
      "Turn on ADB Debugging. (Optional: 'Apps from Unknown Sources' is only needed to install apps such as OmarchyTV.)",
-     "Find the TV's IP address under My Fire TV > About > Network. Spry TV usually finds it for you."
+     "Find the TV's IP address under My Fire TV > About > Network. SpryTV usually finds it for you."
     ],
     "status": "verified",
     "source": [
@@ -1222,14 +1222,14 @@
      "source": "https://www.aftvnews.com/"
     }
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Disable Amazon bloat and ad services that the Fire OS lists mark safe (pm disable-user --user 0).",
     "Lower animation scales.",
     "Install OmarchyTV; Fire TV keeps forcing its own Home, so the launcher opens on boot/Home only via OmarchyTV's own method (limited)."
    ],
    "never_do": [
     "disable com.amazon.tv.settings.v2, com.amazon.tv.oobe, com.amazon.device.controllermanager, com.amazon.tv.launcher in one tap",
-    "leave packages disabled during a Fire OS system update: Spry TV should offer 'Restore before update'"
+    "leave packages disabled during a Fire OS system update: SpryTV should offer 'Restore before update'"
    ],
    "requirements": [
     "Same network",
@@ -1251,7 +1251,7 @@
    "os_family": "vega_os",
    "years": "2025-2026",
    "region": "US",
-   "easytv_support": "not_supported",
+   "sprytv_support": "not_supported",
    "capabilities": [
     "discover_only",
     "settings_guidance"
@@ -1272,7 +1272,7 @@
      "https://raw.githubusercontent.com/piermark/omarchytv/main/README.md"
     ]
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Detect it and explain that it runs Vega OS (Linux), which does not take Android apps or standard ADB.",
     "Settings tips only (turn off autoplay, data collection)."
    ],
@@ -1285,7 +1285,7 @@
    "os_family": "tizen",
    "years": "2016-2026",
    "region": "US",
-   "easytv_support": "guided",
+   "sprytv_support": "guided",
    "capabilities": [
     "discover",
     "remote_control_ws",
@@ -1323,10 +1323,10 @@
     "status": "verified",
     "source": "https://www.home-assistant.io/integrations/samsungtv/"
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Find the TV and pair as a remote.",
     "Walk the user through speed settings with step-by-step screens (turn off Auto Run Smart Hub/last app, Autorun Universal Guide, Viewing Information Services / interest-based ads, Auto Motion Plus where it lags, Instant On trade-offs, clear cache per app, Device Care > Start Device Care on 2022+).",
-    "Optional 'drive it for me' mode: Spry TV presses the remote keys over the network while the user watches (v2 idea; menus differ by year, so risky)."
+    "Optional 'drive it for me' mode: SpryTV presses the remote keys over the network while the user watches (v2 idea; menus differ by year, so risky)."
    ],
    "cannot": [
     "Remove or disable Samsung's built-in apps (no ADB, Tizen apps must be signed).",
@@ -1346,7 +1346,7 @@
    "os_family": "webos",
    "years": "2016-2026",
    "region": "US",
-   "easytv_support": "guided",
+   "sprytv_support": "guided",
    "capabilities": [
     "discover",
     "remote_control_ssap",
@@ -1381,7 +1381,7 @@
     "status": "verified",
     "source": "https://www.home-assistant.io/integrations/webostv/"
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Find and pair as a remote.",
     "Guided settings: turn off Live Plus / ACR ('Viewing Information'), 'Home Auto Launch', 'Home Promotion', 'Content Recommendation', 'Who.Where.What?' ads, Quick Start+ trade-off; clear Home dashboard."
    ],
@@ -1403,7 +1403,7 @@
    "os_family": "roku_os",
    "years": "2016-2026",
    "region": "US",
-   "easytv_support": "guided",
+   "sprytv_support": "guided",
    "capabilities": [
     "discover",
     "remote_control_ecp",
@@ -1423,7 +1423,7 @@
     "steps": [
      "On the Roku remote press: Home 3 times, Up 2 times, Right, Left, Right, Left, Right.",
      "The Developer Settings screen opens. Enable the installer and set a password.",
-     "Note: Roku allows only one side-loaded developer channel and no removal of built-in apps. Spry TV does not need developer mode for Roku: it uses Settings > System > Advanced system settings > Control by mobile apps > Network access = Enabled (or Default) instead."
+     "Note: Roku allows only one side-loaded developer channel and no removal of built-in apps. SpryTV does not need developer mode for Roku: it uses Settings > System > Advanced system settings > Control by mobile apps > Network access = Enabled (or Default) instead."
     ],
     "status": "verified",
     "source": [
@@ -1435,9 +1435,9 @@
     "status": "verified",
     "source": "https://developer.roku.com/docs/developer-program/dev-tools/external-control-api.md"
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Find the Roku, show model and OS, list installed channels.",
-    "Guided settings: turn off Auto-adjust/'Use info from TV inputs' (ACR), 'Limit ad tracking', disable featured/sponsored home rows where offered, remove unused channels (user does it; Spry TV can open each channel's screen)."
+    "Guided settings: turn off Auto-adjust/'Use info from TV inputs' (ACR), 'Limit ad tracking', disable featured/sponsored home rows where offered, remove unused channels (user does it; SpryTV can open each channel's screen)."
    ],
    "cannot": [
     "Remove built-in features or ads.",
@@ -1457,7 +1457,7 @@
    "os_family": "smartcast",
    "years": "2016-2026",
    "region": "US",
-   "easytv_support": "guided",
+   "sprytv_support": "guided",
    "capabilities": [
     "discover",
     "remote_control_api",
@@ -1486,7 +1486,7 @@
     "status": "verified",
     "source": "https://www.home-assistant.io/integrations/vizio/"
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Find and pair.",
     "Guided settings: turn off Viewing Data (ACR), WatchFree+ autoplay, Eco/Quick start trade-off."
    ],
@@ -1504,7 +1504,7 @@
    "os_family": "vidaa",
    "years": "2019-2026",
    "region": "US",
-   "easytv_support": "guided",
+   "sprytv_support": "guided",
    "capabilities": [
     "discover",
     "settings_guidance",
@@ -1526,7 +1526,7 @@
      "https://github.com/search?q=vidaa-edge (experimental community project; not verified)"
     ]
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Detect and give settings tips (turn off ACR 'Viewing Information Services', autoplay)."
    ],
    "cannot": [
@@ -1543,7 +1543,7 @@
    "os_family": "tvos",
    "years": "2015-2026",
    "region": "US",
-   "easytv_support": "not_supported",
+   "sprytv_support": "not_supported",
    "capabilities": [
     "discover_only"
    ],
@@ -1553,7 +1553,7 @@
      "_companion-link._tcp"
     ]
    },
-   "what_easytv_can_do": [
+   "what_sprytv_can_do": [
     "Detect and say it is already clean; no changes needed or possible."
    ],
    "status": "verified"
@@ -1564,8 +1564,8 @@
    "os_family": "varies",
    "years": "2016-2026",
    "region": "US",
-   "easytv_support": "by_os",
-   "notes": "Most budget brands ship Roku TV, Fire TV, or Google TV; Spry TV classifies by the protocols it sees (Cast/Android TV Remote → Android family, ECP → Roku, Fire DIAL → Fire OS).",
+   "sprytv_support": "by_os",
+   "notes": "Most budget brands ship Roku TV, Fire TV, or Google TV; SpryTV classifies by the protocols it sees (Cast/Android TV Remote → Android family, ECP → Roku, Fire DIAL → Fire OS).",
    "status": "unverified"
   }
  ],
@@ -1771,7 +1771,7 @@
     },
     {
      "title": "Show the pairing code",
-     "detail": "On the same page, pick Pair device with pairing code. Keep the code on the screen, and Spry TV will ask for the 6 numbers.",
+     "detail": "On the same page, pick Pair device with pairing code. Keep the code on the screen, and SpryTV will ask for the 6 numbers.",
      "highlight": "ok",
      "on_screen": [
       "Wireless debugging",
