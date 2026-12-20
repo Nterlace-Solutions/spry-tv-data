@@ -20,7 +20,7 @@ A small copy of the Undo list, so you can put everything back even from another 
 
 ## When it uses the internet
 
-Only if you choose to install OmarchyTV. SpryTV then downloads it from GitHub, and GitHub can see your internet address, as any website can. GitHub's own privacy policy covers that.
+For purchases, which Apple handles. We never see your name or card. And if you choose to install OmarchyTV: SpryTV then downloads it from GitHub, and GitHub can see your internet address, as any website can. Apple's and GitHub's own privacy policies cover those.
 
 ## How to erase it
 
